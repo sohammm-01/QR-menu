@@ -127,6 +127,15 @@ h2 em {
   border-radius: 4px;
   aspect-ratio: 4 / 3;
   background: var(--sand-glow-to);
+  /* Thin maroon frame set slightly off the photo, like a mount. */
+  outline: 1px solid rgba(115, 10, 14, 0.65);
+  outline-offset: 7px;
+  transition: outline-color 0.3s ease;
+}
+
+.card:hover .card-media,
+.card:focus-visible .card-media {
+  outline-color: var(--maroon);
 }
 
 .card-media img {
@@ -148,7 +157,7 @@ h2 em {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-top: 18px;
+  padding-top: 26px;
 }
 
 .label {
