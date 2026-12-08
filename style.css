@@ -38,6 +38,21 @@ main {
   flex: 1;
 }
 
+/* Topographic contour lines behind the page (assets/topography.js). */
+:root {
+  --topo-line: #730A0E;
+}
+
+.topo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
 a:focus-visible {
   outline: 2px solid var(--maroon);
   outline-offset: 4px;
