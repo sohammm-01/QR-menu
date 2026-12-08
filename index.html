@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The O'Rica — Fine Dining &amp; Cafe</title>
-  <meta name="description" content="Menus for The O'Rica, Fine Dining &amp; Cafe, Chhindwara." />
+  <title>The O'Rica — Fine Dining &amp; Cafe, Chhindwara</title>
+  <meta name="description" content="Restaurant, cafe and beverage menus for The O'Rica, Fine Dining &amp; Cafe, Parasia Road, Chhindwara." />
   <meta name="theme-color" content="#DBCAB0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,57 +14,82 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="masthead">
-    <span class="pill pill-maroon">Open 11am to 11pm</span>
-    <div class="seal">
-      <img src="assets/img/logo-gold.webp" width="600" height="638" alt="The O'Rica — Fine Dining &amp; Cafe" />
-    </div>
+  <header class="site-header">
+    <img class="lockup" src="assets/img/logo.webp" width="640" height="810" alt="The O'Rica — Fine Dining &amp; Cafe" />
   </header>
 
-  <main class="home">
-    <h1 class="headline">Our menus. <em>Take your pick.</em></h1>
-    <p class="support">Fine dining on the ground and 2nd floor, the cafe on the 1st.</p>
+  <main>
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">Our menus</p>
+      <h1 id="intro-title">What are you <em>in the mood for?</em></h1>
+    </section>
 
-    <ul class="menus">
+    <ul class="cards">
       <li>
-        <a class="menu" href="menu.html#restaurant">
-          <span class="disc disc-ink"><img src="assets/img/dish-restaurant.webp" width="480" height="480" alt="" /></span>
-          <span class="menu-text">
-            <span class="label">Dining · Ground + 2nd floor</span>
-            <span class="menu-name">Restaurant <em>menu</em></span>
-            <span class="menu-desc">Kebabs, tandoor, curries and biryani.</span>
-            <span class="cta">View menu <span aria-hidden="true">→</span></span>
+        <a class="card" href="menu.html#restaurant">
+          <span class="card-media"><img src="assets/img/dish-restaurant.webp" width="800" height="1000" alt="" /></span>
+          <span class="card-body">
+            <span class="label">Fine dining · Ground &amp; 2nd floor</span>
+            <span class="card-title">Restaurant</span>
+            <span class="card-desc">Kebabs, tandoor, curries and biryani.</span>
+            <span class="card-link">View menu
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </span>
           </span>
         </a>
       </li>
       <li>
-        <a class="menu" href="menu.html#cafe">
-          <span class="disc disc-maroon"><img src="assets/img/dish-cafe.webp" width="480" height="480" alt="" /></span>
-          <span class="menu-text">
+        <a class="card" href="menu.html#cafe">
+          <span class="card-media"><img src="assets/img/dish-cafe.webp" width="800" height="1000" alt="" /></span>
+          <span class="card-body">
             <span class="label">Cafe · 1st floor</span>
-            <span class="menu-name">Cafe <em>menu</em></span>
-            <span class="menu-desc">Pizzas, burgers, sandwiches and waffles.</span>
-            <span class="cta">View menu <span aria-hidden="true">→</span></span>
+            <span class="card-title">Cafe</span>
+            <span class="card-desc">Pizzas, burgers, sandwiches and waffles.</span>
+            <span class="card-link">View menu
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </span>
           </span>
         </a>
       </li>
       <li>
-        <a class="menu" href="menu.html#beverages">
-          <span class="disc disc-maroon"><img src="assets/img/dish-beverages.webp" width="480" height="480" alt="" /></span>
-          <span class="menu-text">
+        <a class="card" href="menu.html#beverages">
+          <span class="card-media"><img src="assets/img/dish-beverages.webp" width="800" height="1000" alt="" /></span>
+          <span class="card-body">
             <span class="label">Drinks</span>
-            <span class="menu-name">Beverages <em>menu</em></span>
-            <span class="menu-desc">Coffee, cold brews, shakes and mojitos.</span>
-            <span class="cta">View menu <span aria-hidden="true">→</span></span>
+            <span class="card-title">Beverages</span>
+            <span class="card-desc">Coffee, cold brews, shakes and mojitos.</span>
+            <span class="card-link">View menu
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </span>
           </span>
         </a>
       </li>
     </ul>
   </main>
 
-  <footer class="band">
-    <span>Near D-Mart, Parasia Road, Chhindwara</span>
-    <a href="https://www.instagram.com/the.orica/" rel="noopener">@the.orica</a>
+  <footer class="visit" aria-labelledby="visit-title">
+    <div class="visit-inner">
+      <h2 id="visit-title">Visit <em>us.</em></h2>
+      <dl class="facts">
+        <div>
+          <dt>Address</dt>
+          <dd>Near D-Mart, Parasia Road, Chhindwara</dd>
+        </div>
+        <div>
+          <dt>Hours</dt>
+          <dd>11am to 11pm</dd>
+        </div>
+        <div>
+          <dt>Floors</dt>
+          <dd>Fine dining: ground &amp; 2nd<br />Cafe: 1st</dd>
+        </div>
+        <div>
+          <dt>Instagram</dt>
+          <dd><a href="https://www.instagram.com/the.orica/" rel="noopener">@the.orica</a></dd>
+        </div>
+      </dl>
+    </div>
+    <p class="legal">© The O'Rica, Fine Dining &amp; Cafe</p>
   </footer>
 </body>
 </html>
