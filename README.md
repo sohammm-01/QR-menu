@@ -1,27 +1,22 @@
-# Menu Website
+# The O'Rica Menus
 
-A simple static site with a landing page linking to 3 PDF menus (Restaurant, Cafe, Beverages).
+A static site: a landing page with three menus (Restaurant, Cafe, Beverages), shown in an on-site viewer at `menu.html#restaurant`, `#cafe` and `#beverages`.
 
-## File placement
+## How the menus are stored
 
-Drop your files into these exact paths (names matter — they're referenced by [index.html](index.html)):
+Each menu is a set of WebP page images, not a PDF, so it loads fast and there's no PDF to download:
 
-- `assets/logo.png` — your logo
-- `menus/restaurant-menu.pdf`
-- `menus/cafe-menu.pdf`
-- `menus/beverages-menu.pdf`
+- `menus/restaurant/`, `menus/cafe/`, `menus/beverages/`: one `page-NN.webp` per PDF page
+- `assets/menus.js`: the list of pages and their sizes that the viewer reads
+
+To update a menu, render the new PDF's pages to WebP (about 1400px wide), replace that menu's folder, and update its entry in `assets/menus.js`. The original PDFs are kept outside this repo.
 
 ## Run locally
-
-Just open [index.html](index.html) in a browser, or serve it:
 
 ```bash
 npx serve .
 ```
 
-## Deploy to Vercel
+## Deploy
 
-1. Push this folder to a new GitHub repo.
-2. Go to [vercel.com/new](https://vercel.com/new), import the repo.
-3. Framework preset: **Other** (static site, no build step needed).
-4. Deploy.
+Pushing to `main` deploys automatically on Vercel (framework preset: **Other**, no build step).

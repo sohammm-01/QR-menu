@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — The O'Rica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="assets/menus.js"></script>
+</head>
+<body class="viewer-body">
+  <div class="glow"></div>
+
+  <header class="viewer-bar">
+    <a class="viewer-back" href="./">← All menus</a>
+    <nav class="viewer-tabs" aria-label="Menus">
+      <a href="#restaurant" data-menu="restaurant">Restaurant</a>
+      <a href="#cafe" data-menu="cafe">Cafe</a>
+      <a href="#beverages" data-menu="beverages">Beverages</a>
+    </nav>
+  </header>
+
+  <main class="viewer">
+    <h1 class="viewer-title" id="menu-title"></h1>
+    <div class="viewer-pages" id="menu-pages"></div>
+  </main>
+
+  <script>
+    (function () {
+      var container = document.getElementById("menu-pages");
+
+      container.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      function render() {
+        var slug = location.hash.slice(1);
+        var menu = window.MENUS && Object.prototype.hasOwnProperty.call(window.MENUS, slug) && window.MENUS[slug];
+        if (!menu) {
+          location.replace("./");
+          return;
+        }
+
+        document.title = menu.title + " — The O'Rica";
+        document.getElementById("menu-title").textContent = menu.title;
+
+        document.querySelectorAll(".viewer-tabs a").forEach(function (a) {
+          if (a.dataset.menu === slug) a.setAttribute("aria-current", "page");
+          else a.removeAttribute("aria-current");
+        });
+
+        container.replaceChildren();
+        window.scrollTo(0, 0);
+
+        menu.pages.forEach(function (page, i) {
+        var img = document.createElement("img");
+        img.src = page.src;
+        img.width = page.w;
+        img.height = page.h;
+        img.alt = menu.title + " — page " + (i + 1) + " of " + menu.pages.length;
+        img.className = "viewer-page";
+        img.draggable = false;
+        img.decoding = "async";
+        if (i === 0) {
+          img.loading = "eager";
+          img.fetchPriority = "high";
+        } else {
+          img.loading = "lazy";
+        }
+        container.appendChild(img);
+        });
+      }
+
+      window.addEventListener("hashchange", render);
+      render();
+    })();
+  </script>
+</body>
+</html>
