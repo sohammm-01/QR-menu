@@ -4,22 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Menu — The O'Rica</title>
+  <meta name="theme-color" content="#DBCAB0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="stylesheet" href="style.css" />
   <script src="assets/menus.js"></script>
 </head>
-<body class="viewer-body">
-  <div class="glow"></div>
-
+<body>
   <header class="viewer-bar">
-    <a class="viewer-back" href="./">← All menus</a>
+    <a class="viewer-back" href="./">
+      <img src="assets/img/apple-touch-icon.png" width="180" height="180" alt="" />
+      <span>← All menus</span>
+    </a>
     <nav class="viewer-tabs" aria-label="Menus">
       <a href="#restaurant" data-menu="restaurant">Restaurant</a>
       <a href="#cafe" data-menu="cafe">Cafe</a>
-      <a href="#beverages" data-menu="beverages">Beverages</a>
+      <a href="#beverages" data-menu="beverages">Drinks</a>
     </nav>
   </header>
 
@@ -28,9 +31,15 @@
     <div class="viewer-pages" id="menu-pages"></div>
   </main>
 
+  <footer class="band">
+    <span>Near D-Mart, Parasia Road, Chhindwara</span>
+    <a href="https://www.instagram.com/the.orica/" rel="noopener">@the.orica</a>
+  </footer>
+
   <script>
     (function () {
       var container = document.getElementById("menu-pages");
+      var heading = document.getElementById("menu-title");
 
       container.addEventListener("contextmenu", function (e) {
         e.preventDefault();
@@ -45,7 +54,9 @@
         }
 
         document.title = menu.title + " — The O'Rica";
-        document.getElementById("menu-title").textContent = menu.title;
+        var em = document.createElement("em");
+        em.textContent = "menu";
+        heading.replaceChildren(menu.title.replace(/ Menu$/, "") + " ", em);
 
         document.querySelectorAll(".viewer-tabs a").forEach(function (a) {
           if (a.dataset.menu === slug) a.setAttribute("aria-current", "page");
@@ -56,21 +67,21 @@
         window.scrollTo(0, 0);
 
         menu.pages.forEach(function (page, i) {
-        var img = document.createElement("img");
-        img.src = page.src;
-        img.width = page.w;
-        img.height = page.h;
-        img.alt = menu.title + " — page " + (i + 1) + " of " + menu.pages.length;
-        img.className = "viewer-page";
-        img.draggable = false;
-        img.decoding = "async";
-        if (i === 0) {
-          img.loading = "eager";
-          img.fetchPriority = "high";
-        } else {
-          img.loading = "lazy";
-        }
-        container.appendChild(img);
+          var img = document.createElement("img");
+          img.src = page.src;
+          img.width = page.w;
+          img.height = page.h;
+          img.alt = menu.title + " — page " + (i + 1) + " of " + menu.pages.length;
+          img.className = "viewer-page";
+          img.draggable = false;
+          img.decoding = "async";
+          if (i === 0) {
+            img.loading = "eager";
+            img.fetchPriority = "high";
+          } else {
+            img.loading = "lazy";
+          }
+          container.appendChild(img);
         });
       }
 
